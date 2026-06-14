@@ -29,6 +29,24 @@ A full-stack online banking web application built with Node.js, Express, MongoDB
 - **Templating:** Pug
 - **Styling:** Bootstrap 5 and custom CSS
 
+## Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Account Detail
+
+![Account Detail](screenshots/account_detail.png)
+
+### Transaction Search
+
+![Transaction Search](screenshots/search.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/admin.png)
+
 ## Project Structure
 
 ```text
@@ -51,6 +69,11 @@ banking-assignment/
 │   ├── accounts.js
 │   ├── admin.js
 │   └── users.js
+├── screenshots/
+│   ├── account_detail.png
+│   ├── admin.png
+│   ├── home.png
+│   └── search.png
 ├── views/
 │   ├── accounts/
 │   ├── admin/
@@ -219,4 +242,3 @@ Sensitive values are loaded from environment variables and should not be committ
 - Add transaction rollback support for transfers
 - Add admin user creation or seeding workflow
 - Add more detailed audit logs for financial operations
-
