@@ -1,0 +1,56 @@
+//- Detailed view for a specific account, showing balance and transaction history
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.border-nab-red.pb-2
+    h1.h3.mb-0 Account Detail
+    a.btn.btn-outline-secondary(href="/accounts") ← Back to My Accounts
+
+  .card.shadow-sm.mb-4
+    .card-body.p-4
+      .d-flex.justify-content-between.align-items-center.mb-3
+        h4.mb-0 #{account.accountType}
+        if account.status === 'Active'
+          span.badge.bg-success #{account.status}
+        else
+          span.badge.bg-secondary #{account.status}
+      
+      .mb-4
+        p.text-muted.mb-1 Account No: #{account.accountNumber}
+        h2.display-6.fw-bold.mb-0 $#{account.balance.toFixed(2)}
+
+      .d-flex.gap-2.flex-wrap
+        //- Action buttons for interacting with the account
+        a.btn.btn-nab(href=`/accounts/${account._id}/transact`) Deposit / Withdraw
+        a.btn.btn-outline-nab(href=`/accounts/${account._id}/transfer`) Transfer
+        //- Toggle form to quickly activate/deactivate the account
+        form(action=`/accounts/${account._id}/toggle` method="POST" class="d-inline")
+          button.btn.btn-secondary(type="submit")
+            = account.status === 'Active' ? 'Deactivate' : 'Activate'
+
+  h4.mb-3 Transaction History
+  if transactions.length === 0
+    .alert.alert-info.text-center No transaction history.
+  else
+    .table-responsive.bg-white.rounded.shadow-sm.border
+      table.table.table-hover.mb-0
+        thead.table-light
+          tr
+            th Type
+            th Amount
+            th Description
+            th Date
+        tbody
+          //- Loop through and render all transactions associated with this account
+          each t in transactions
+            tr
+              td 
+                if t.type === 'Deposit'
+                  span.text-success.fw-bold #{t.type}
+                else if t.type === 'Withdrawal'
+                  span.text-danger.fw-bold #{t.type}
+                else
+                  span.text-primary.fw-bold #{t.type}
+              td $#{t.amount.toFixed(2)}
+              td #{t.description}
+              td #{new Date(t.date).toLocaleDateString()}

@@ -1,0 +1,23 @@
+//- Login page view
+extends ../layout
+
+block content
+  .card.shadow-sm.mx-auto.mt-4(style="max-width: 400px;")
+    .card-body.p-4
+      h2.text-center.mb-4 Login
+      
+      //- Form submits POST request to Passport local strategy in routes/users.js
+      form(action="/users/login" method="POST")
+        .mb-3
+          label.form-label User ID
+          input.form-control(type="text" name="userID")
+        .mb-3
+          label.form-label Password
+          input.form-control(type="password" name="password")
+        button.btn.btn-nab.w-100(type="submit") Login
+      
+      hr.my-4
+      
+      .text-center
+        p.mb-2 Don't have an account?
+        a.btn.btn-outline-nab.w-100(href="/users/register") Create an Account (Register)

@@ -1,0 +1,42 @@
+//- User profile view where they can see and edit their details
+extends ../layout
+
+block content
+  .card.shadow-sm.mx-auto.mt-4(style="max-width: 500px;")
+    .card-body.p-4
+      h2.text-center.mb-4 User Profile
+      
+      .bg-light.p-3.rounded.mb-4.border
+        p.mb-2
+          strong.d-inline-block(style="width:120px;") User ID:
+          | #{user.userID}
+        p.mb-2
+          strong.d-inline-block(style="width:120px;") Account Type:
+          if user.isAdmin
+            span.badge.bg-danger Admin
+          else
+            span.badge.bg-secondary Normal User
+        p.mb-2
+          strong.d-inline-block(style="width:120px;") Joined:
+          | #{new Date(user.createdAt).toLocaleDateString()}
+        p.mb-2
+          strong.d-inline-block(style="width:120px;") Address:
+          | #{user.address || 'N/A'}
+        p.mb-0
+          strong.d-inline-block(style="width:120px;") Phone:
+          | #{user.phone || 'N/A'}
+
+      hr.my-4
+
+      //- Form to update optional user profile fields (Address and Phone)
+      form(action="/users/profile" method="POST")
+        .mb-3
+          label.form-label Address 
+          input.form-control(type="text" name="address" value=(formData ? formData.address : user.address) placeholder="Ex: 123 Main St, Perth")
+        .mb-3
+          label.form-label Phone
+          input.form-control(type="text" name="phone" value=(formData ? formData.phone : user.phone) placeholder="Ex: 0412345678")
+        button.btn.btn-nab.w-100(type="submit") Save Changes
+
+      .text-center.mt-4
+        a.btn.btn-outline-secondary.w-100(href="/accounts") Go to Dashboard

@@ -1,0 +1,26 @@
+//- User registration view
+extends ../layout
+
+block content
+  .card.shadow-sm.mx-auto.mt-4(style="max-width: 400px;")
+    .card-body.p-4
+      h2.text-center.mb-4 Create an Account
+      
+      //- Form submits POST request to create a new user document in DB
+      form(action="/users/register" method="POST")
+        .mb-3
+          label.form-label User ID
+          input.form-control(type="text" name="userID" placeholder="Choose your ID")
+        .mb-3
+          label.form-label Password
+          input.form-control(type="password" name="password" placeholder="Enter password")
+        .mb-3
+          label.form-label Confirm Password
+          input.form-control(type="password" name="confirmPassword" placeholder="Confirm password")
+        button.btn.btn-nab.w-100(type="submit") Sign Up
+      
+      hr.my-4
+      
+      .text-center
+        p.mb-2 Already have an account?   
+        a.btn.btn-outline-nab.w-100(href="/users/login") Go to Login

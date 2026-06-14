@@ -1,0 +1,22 @@
+//- View for opening a new bank account
+extends ../layout
+
+block content
+  .card.shadow-sm.mx-auto.mt-4(style="max-width: 400px;")
+    .card-body.p-4
+      h2.text-center.mb-4 Open New Account
+
+      //- Form submits POST request to create a new account document in DB
+      form(action="/accounts/new" method="POST")
+        .mb-3
+          label.form-label Account Type
+          select.form-select(name="accountType")
+            option(value="" disabled selected) -- Select type --
+            option(value="Savings") Savings
+            option(value="Checking") Checking
+            option(value="Business") Business
+        
+        button.btn.btn-nab.w-100(type="submit") Open Account
+
+      .text-center.mt-4
+        a.btn.btn-outline-secondary.w-100(href="/accounts") ← Back to My Accounts

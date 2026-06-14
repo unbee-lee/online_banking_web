@@ -1,0 +1,31 @@
+//- View for transferring funds from one account to another
+extends ../layout
+
+block content
+  .card.shadow-sm.mx-auto.mt-4(style="max-width: 500px;")
+    .card-body.p-4
+      h2.text-center.mb-2 Transfer Funds
+      p.text-center.text-muted.mb-4 From: #{account.accountNumber} (Balance: $#{account.balance.toFixed(2)})
+
+      //- Only show the transfer form if the user has other accounts to transfer to
+      if otherAccounts.length === 0
+        .alert.alert-warning.text-center There are no other accounts to transfer to.
+        a.btn.btn-outline-secondary.w-100(href=`/accounts/${account._id}`) ← Back
+      else
+        //- Submits POST request to execute a transfer
+        form(action=`/accounts/${account._id}/transfer` method="POST")
+          .mb-3
+            label.form-label Transfer To
+            select.form-select(name="toAccountId")
+              each acc in otherAccounts
+                option(value=acc._id) #{acc.accountType} - #{acc.accountNumber}
+          .mb-3
+            label.form-label Amount ($)
+            input.form-control(type="number" name="amount" step="0.01" placeholder="0.00")
+          .mb-3
+            label.form-label Description
+            input.form-control(type="text" name="description" placeholder="Ex: Living expense transfer")
+          button.btn.btn-nab.w-100(type="submit") Transfer
+
+        .text-center.mt-4
+          a.btn.btn-outline-secondary.w-100(href=`/accounts/${account._id}`) ← Back to Account

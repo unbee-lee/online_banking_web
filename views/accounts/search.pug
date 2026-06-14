@@ -1,0 +1,72 @@
+//- View for filtering and searching through the user's transaction history
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.border-nab-red.pb-2
+    h1.h3.mb-0 Search Transactions
+    a.btn.btn-outline-secondary(href="/accounts") ← Back to Dashboard
+
+  .card.shadow-sm.mb-4
+    .card-body
+      //- Search form submits a GET request, keeping search parameters in the URL query string
+      form(action="/accounts/search" method="GET")
+        .row.g-3
+          .col-md-4
+            label.form-label Description
+            input.form-control(type="text" name="search" value=query.search placeholder="Ex: ATM, salary...")
+          .col-md-4
+            label.form-label Account Number
+            input.form-control(type="text" name="accountNumber" value=query.accountNumber placeholder="Ex: 1234567890...")
+          .col-md-4
+            label.form-label Type
+            select.form-select(name="type")
+              option(value="") All Types
+              option(value="Deposit" selected=query.type==='Deposit') Deposit
+              option(value="Withdrawal" selected=query.type==='Withdrawal') Withdrawal
+              option(value="Transfer" selected=query.type==='Transfer') Transfer
+          .col-md-3
+            label.form-label Min Amount ($)
+            input.form-control(type="number" name="minAmount" value=query.minAmount step="0.01" placeholder="0.00")
+          .col-md-3
+            label.form-label Max Amount ($)
+            input.form-control(type="number" name="maxAmount" value=query.maxAmount step="0.01" placeholder="0.00")
+          .col-md-3
+            label.form-label From Date
+            input.form-control(type="date" name="fromDate" value=query.fromDate)
+          .col-md-3
+            label.form-label To Date
+            input.form-control(type="date" name="toDate" value=query.toDate)
+        .mt-4
+          button.btn.btn-nab.w-100(type="submit") Search Transactions
+
+  if transactions.length === 0
+    .alert.alert-info.text-center No transactions found.
+  else
+    p.fw-bold Found #{transactions.length} results
+    .table-responsive.bg-white.rounded.shadow-sm.border
+      table.table.table-hover.mb-0
+        thead.table-light
+          tr
+            th Account
+            th Type
+            th Amount
+            th Description
+            th Date
+        tbody
+          //- Loop through and display the filtered search results
+          each t in transactions
+            tr
+              td
+                span.badge.bg-secondary #{t.accountID.accountType}
+                br
+                small.text-muted #{t.accountID.accountNumber}
+              td
+                if t.type === 'Deposit'
+                  span.text-success.fw-bold #{t.type}
+                else if t.type === 'Withdrawal'
+                  span.text-danger.fw-bold #{t.type}
+                else
+                  span.text-primary.fw-bold #{t.type}
+              td $#{t.amount.toFixed(2)}
+              td #{t.description}
+              td #{new Date(t.date).toLocaleDateString()}

@@ -1,0 +1,60 @@
+//- Admin view to manage all users in the system
+extends ../layout
+
+block content
+  .row
+    // Main Content
+    .col-lg-9
+      .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.border-nab-red.pb-2
+        h1.h3.mb-0 Manage Users
+
+      .table-responsive.bg-white.rounded.shadow-sm.border
+        table.table.table-hover.align-middle.mb-0
+          thead.table-light
+            tr
+              th User ID
+              th Joined Date
+              th Status
+              th Admin
+              th Action
+          tbody
+            //- Loop through every user in the database
+            each u in users
+              tr
+                td.fw-bold #{u.userID}
+                td #{u.createdAt.toLocaleDateString()}
+                td
+                  if u.status === 'Active'
+                    span.badge.bg-success Active
+                  else
+                    span.badge.bg-secondary Inactive
+                td
+                  if u.isAdmin
+                    span.badge.bg-danger Yes
+                  else
+                    span.badge.bg-primary No
+                td
+                  //- Form allowing admins to toggle a user's Active/Inactive status
+                  form(action=`/admin/users/${u._id}/toggle` method="POST" class="d-inline")
+                    if u.status === 'Active'
+                      button.btn.btn-sm.btn-outline-danger(type="submit") Deactivate
+                    else
+                      button.btn.btn-sm.btn-outline-success(type="submit") Activate
+
+    // Sidebar
+    .col-lg-3.mt-4.mt-lg-0
+      .card.shadow-sm.sticky-top(style="top: 2rem;")
+        .card-body
+          .d-grid.gap-2
+            span.text-muted.small.text-uppercase.fw-bold Admin Menu
+            a.btn.btn-light.text-start(href="/admin") Dashboard
+            a.btn.btn-nab(href="/admin/users") Manage Users
+            a.btn.btn-light.text-start(href="/admin/accounts") Manage Accounts
+            a.btn.btn-light.text-start(href="/admin/transactions") All Transactions
+            
+          hr
+
+          .d-grid.gap-2
+            span.text-muted.small.text-uppercase.fw-bold Quick Links
+            a.btn.btn-light.text-start(href="/accounts") User View
+            a.btn.btn-light.text-start.text-danger(href="/users/logout") Logout

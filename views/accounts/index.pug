@@ -1,0 +1,56 @@
+//- User's account dashboard showing all their active and inactive accounts
+extends ../layout
+
+block content
+  .row
+    //- left: My Account
+    .col-lg-9
+      .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.border-nab-red.pb-2
+        h1.h3.mb-0 My Accounts
+        div
+          a.btn.btn-outline-secondary.me-2(href="/accounts/search") 🔍 Search Transactions
+          a.btn.btn-nab(href="/accounts/new") + Open New Account
+
+      //- Conditionally display empty state if user has no accounts
+      if accounts.length === 0
+        .alert.alert-info.text-center
+          p.mb-0 No accounts have been opened.
+      else
+        //- Loop through and render a card for each account owned by the user
+        .row.g-4
+          each account in accounts
+            .col-md-6.col-xl-4
+              .card.h-100.shadow-sm
+                .card-header.bg-danger.text-white.d-flex.justify-content-between.align-items-center
+                  strong #{account.accountType}
+                  if account.status === 'Active'
+                    span.badge.bg-success #{account.status}
+                  else
+                    span.badge.bg-secondary #{account.status}
+                .card-body
+                  p.text-muted.small.mb-2 Account No: #{account.accountNumber}
+                  h3.card-title.mb-0 $#{account.balance.toFixed(2)}
+                .card-footer.bg-light.text-end
+                  a.btn.btn-outline-danger.btn-sm(href=`/accounts/${account._id}`) View Details
+
+    //- right: user info panel
+    .col-lg-3.mt-4.mt-lg-0
+      .card.shadow-sm.sticky-top(style="top: 2rem;")
+        .card-body.text-center
+          //- .avatar #{currentUser.userID.charAt(0).toUpperCase()}
+          h5.card-title.mb-1 #{currentUser.userID}
+          p.text-muted.small.mb-3 Welcome back!
+          
+          hr
+
+          .text-start.mb-3
+            span.text-muted.small.text-uppercase.fw-bold Account Summary
+            p.mb-0 Total Accounts: #{accounts.length}
+
+          hr
+
+          .d-grid.gap-2.text-start
+            span.text-muted.small.text-uppercase.fw-bold Quick Links
+            a.btn.btn-light.text-start(href="/users/profile") My Profile
+            a.btn.btn-light.text-start(href="/accounts/new") Open New Account
+            a.btn.btn-light.text-start.text-danger(href="/users/logout") Logout

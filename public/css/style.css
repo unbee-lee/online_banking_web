@@ -1,0 +1,39 @@
+/* Reference : https://www.w3schools.com/css/ */
+/* NAB Style Overrides for Bootstrap 5 */
+:root {
+  --nab-red: #D41001;
+}
+
+/* Custom Buttons */
+.btn-nab {
+  background-color: var(--nab-red);
+  color: white !important;
+  border: none;
+}
+
+.btn-nab:hover,
+.btn-nab:focus {
+  background-color: #b00d01;
+  color: white !important;
+}
+
+.btn-outline-nab {
+  color: var(--nab-red);
+  border-color: var(--nab-red);
+  background-color: transparent;
+}
+
+.btn-outline-nab:hover,
+.btn-outline-nab:focus {
+  background-color: var(--nab-red);
+  color: white !important;
+}
+
+/* Text Colors */
+.text-nab-red {
+  color: var(--nab-red) !important;
+}
+
+.border-nab-red {
+  border-color: var(--nab-red) !important;
+}

@@ -1,0 +1,54 @@
+//- Admin view displaying an audit log of all transactions across the entire system
+extends ../layout
+
+block content
+  .row
+    // Main Content
+    .col-lg-9
+      .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.border-nab-red.pb-2
+        h1.h3.mb-0 All Transactions
+
+      .table-responsive.bg-white.rounded.shadow-sm.border
+        table.table.table-hover.align-middle.mb-0
+          thead.table-light
+            tr
+              th Date
+              th Account
+              th User ID
+              th Type
+              th Amount
+              th Description
+          tbody
+            //- Loop through every transaction from newest to oldest
+            each t in transactions
+              tr
+                td.small.text-muted #{t.date.toLocaleString()}
+                td #{t.accountID ? t.accountID.accountNumber : 'N/A'}
+                td #{t.accountID && t.accountID.createdBy ? t.accountID.createdBy.userID : 'N/A'}
+                td
+                  if t.type === 'Deposit'
+                    span.text-success.fw-bold #{t.type}
+                  else if t.type === 'Withdrawal'
+                    span.text-danger.fw-bold #{t.type}
+                  else
+                    span.text-primary.fw-bold #{t.type}
+                td.fw-bold $#{t.amount.toLocaleString(undefined, {minimumFractionDigits: 2})}
+                td #{t.description}
+
+    // Sidebar
+    .col-lg-3.mt-4.mt-lg-0
+      .card.shadow-sm.sticky-top(style="top: 2rem;")
+        .card-body
+          .d-grid.gap-2
+            span.text-muted.small.text-uppercase.fw-bold Admin Menu
+            a.btn.btn-light.text-start(href="/admin") Dashboard
+            a.btn.btn-light.text-start(href="/admin/users") Manage Users
+            a.btn.btn-light.text-start(href="/admin/accounts") Manage Accounts
+            a.btn.btn-nab(href="/admin/transactions") All Transactions
+            
+          hr
+
+          .d-grid.gap-2
+            span.text-muted.small.text-uppercase.fw-bold Quick Links
+            a.btn.btn-light.text-start(href="/accounts") User View
+            a.btn.btn-light.text-start.text-danger(href="/users/logout") Logout

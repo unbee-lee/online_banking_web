@@ -1,0 +1,13 @@
+//- Extends the global layout structure
+extends layout
+
+//- Inject this content into the 'block content' area of layout.pug
+block content
+  .py-5.text-center.mt-5
+    h1.display-4.fw-bold Welcome to Lee Online Banking
+    p.lead.text-muted.mb-4 Enjoy fast and secure banking services.
+    //- Show different call-to-action buttons depending on if the user is logged in
+    if !currentUser
+      a.btn.btn-nab.btn-lg.px-4(href="/users/login") Get Started (Login)
+    else
+      a.btn.btn-nab.btn-lg.px-4(href="/accounts") View My Accounts
